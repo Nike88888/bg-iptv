@@ -11,7 +11,7 @@ import argparse, difflib, gzip, re, sys, urllib.request
 import xml.etree.ElementTree as ET
  
 M3U_URL = "https://iptv-org.github.io/iptv/countries/bg.m3u"
-EPG_URL = "https://iptv-epg.org/files/epg-bg.xml"
+EPG_URL = "https://github.com/harrygg/EPG/releases/latest/download/epg.xml.gz"
  
 # Ръчни съответствия: име на канала в плейлиста (малки букви, без скоби)
 # -> списък с възможни channel id (взема се първият, който го има в EPG файла). За канали, чиито имена се различават твърде много.
