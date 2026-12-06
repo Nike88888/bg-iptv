@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Generate playlist
-        run: python match_epg.py --out bg_epg.m3u
+        run: python match_epg.py --epg https://iptv-epg.org/files/epg-bg.xml --out bg_epg.m3u
 
       - name: Commit result
         run: |
