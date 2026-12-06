@@ -13,17 +13,21 @@ import xml.etree.ElementTree as ET
 M3U_URL = "https://iptv-org.github.io/iptv/countries/bg.m3u"
 EPG_URL = "https://iptv-epg.org/files/epg-bg.xml"
 
-# Ръчни съответствия (tvg-id от плейлиста -> channel id от EPG),
-# за канали, чиито имена се различават твърде много
+# Ръчни съответствия: име на канала в плейлиста (малки букви, без скоби)
+# -> channel id от EPG файла. За канали, чиито имена се различават твърде много.
 ALIASES = {
-    "CineStarActionBulgaria.bg@SD": "CineStar A&T HD.bg",
-    "DisneyChannel.bg@SD": "Disney.bg",
-    "H2.bg@SD": "History 2.bg",
-    "NationalGeographic.bg@SD": "Nat Geo HD.bg",
-    "NationalGeographicWild.bg@SD": "NG Wild HD.bg",
-    "TV1000.bg@SD": "TV 1000.bg",
-    "DiscoveryChannel.bg@SD": "Discovery HD.bg",
-    "HitMixMusic.bg@SD": "Hit Mix HD.bg",
+    "amc europe bulgary": "AMC.bg",
+    "axn cee bulgary": "AXN.bg",
+    "cartoon network cee bulgary": "CartoonNetwork.bg",
+    "cinemax central europe": "Cinemax.bg",
+    "cinemax 2 central europe": "Cinemax2.bg",
+    "cinestar action bulgaria": "CineStarTVActionAndThriller.bg",
+    "h2": "TheHistoryChannel2.bg",
+    "id": "InvestigationDiscovery.bg",
+    "national geographic": "NationalGeographicChannel.bg",
+    "national geographic wild": "NatGeoWild.bg",
+    "tv1000": "ViasatTV1000.bg",
+    "bulgaria on air": "Българияонеър.bg",
 }
 
 CYR = dict(zip("абвгдежзийклмнопрстуфхцчшщъьюя",
@@ -82,7 +86,8 @@ def main():
             m = re.search(r'tvg-id="([^"]*)"', line)
             tid = m.group(1) if m else ""
             title = line.rsplit(",", 1)[-1]
-            hit = ALIASES.get(tid) if ALIASES.get(tid) in valid_ids else None
+            akey = re.sub(r"\(.*?\)|\[.*?\]", "", title).strip().lower()
+            hit = ALIASES.get(akey) if ALIASES.get(akey) in valid_ids else None
             for cand in (norm(tid), norm(title)):
                 if hit:
                     break
