@@ -11,7 +11,7 @@ import argparse, difflib, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 
 M3U_URL = "https://iptv-org.github.io/iptv/countries/bg.m3u"
-EPG_URL = "https://www.open-epg.com/files/bulgaria2.xml"
+EPG_URL = "https://iptv-epg.org/files/epg-bg.xml"
 
 # Ръчни съответствия (tvg-id от плейлиста -> channel id от EPG),
 # за канали, чиито имена се различават твърде много
